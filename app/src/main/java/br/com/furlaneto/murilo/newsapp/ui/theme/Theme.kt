@@ -15,31 +15,21 @@ private val DarkColorScheme = darkColorScheme(
     primary = Primary,
     secondary = Secondary,
     tertiary = Tertiary,
-    outline = Neutral
+    outline = Neutral,
+    secondaryContainer = backgroundContainer
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Primary,
     secondary = Secondary,
     tertiary = Tertiary,
-    outline = Neutral
-
-    /* Outras cores que você pode querer customizar:
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    outline = Neutral,
+    secondaryContainer = backgroundContainer
 )
 
 @Composable
 fun NewsAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+ (Material You)
-    // Se você quer que as cores que você definiu sejam SEMPRE usadas, mude para false.
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

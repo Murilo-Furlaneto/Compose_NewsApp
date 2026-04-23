@@ -18,4 +18,5 @@ val Tertiary = Color(0XFF9F4300)
 
 val Neutral = Color(0XFF75777E)
 
+val backgroundContainer = Color(0XFF005EB8)
 

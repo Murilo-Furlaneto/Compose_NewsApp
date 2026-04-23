@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import br.com.furlaneto.murilo.newsapp.R
 
-// Declaração das Font Families
 val NewsReader = FontFamily(
     Font(R.font.newsreader_36pt_bold, FontWeight.Bold)
 )
@@ -21,9 +20,7 @@ val PublicSansRegular = FontFamily(
     Font(R.font.publicsans_regular, FontWeight.Normal)
 )
 
-// Configuração do Typography
 val Typography = Typography(
-    // Headlines utilizam NewsReader
     headlineLarge = TextStyle(
         fontFamily = NewsReader,
         fontWeight = FontWeight.Bold,
@@ -46,7 +43,6 @@ val Typography = Typography(
         letterSpacing = 0.sp
     ),
 
-    // Body utiliza Public Sans Light
     bodyLarge = TextStyle(
         fontFamily = PublicSansLight,
         fontWeight = FontWeight.Light,
@@ -69,7 +65,6 @@ val Typography = Typography(
         letterSpacing = 0.4.sp
     ),
 
-    // Label utiliza Public Sans Regular
     labelLarge = TextStyle(
         fontFamily = PublicSansRegular,
         fontWeight = FontWeight.Medium,
