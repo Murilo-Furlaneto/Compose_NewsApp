@@ -1,45 +1,71 @@
-# NewsApp
+# Compose NewsApp — Android News App (Kotlin / Jetpack Compose)
 
-NewsApp é um aplicativo Android moderno para leitura de notícias, desenvolvido com as tecnologias mais recentes do ecossistema Android. O aplicativo consome a News API para fornecer as últimas notícias de diversas categorias e fontes.
+A modern native Android news reader built with Kotlin and Jetpack Compose: headline feed, category exploration, keyword search, article details and locally saved favorites — structured with Clean Architecture and MVVM.
 
-## 🚀 Funcionalidades
+## Why this exists
 
-- **Feed de Notícias:** Visualize as principais manchetes do dia.
-- **Explorar por Categoria:** Navegue por notícias de diferentes categorias como Tecnologia, Negócios, Entretenimento, etc.
-- **Busca de Notícias:** Pesquise por termos específicos.
-- **Detalhes do Artigo:** Leia o conteúdo completo (via WebView ou link) e veja detalhes do autor e fonte.
-- **Favoritos:** Salve artigos para ler offline ou consultar mais tarde (armazenamento local).
-- **Modo Escuro/Claro:** Suporte completo a temas, respeitando a preferência do usuário ou configuração manual.
-- **Shimmer Effect:** Experiência de carregamento fluida com skeletons animáveis.
+I work mainly with Flutter, and NewsFlash (its sibling project) solves this same problem cross-platform. Compose NewsApp is the native Android counterpart: the same product thinking — clean layers, offline favorites, reactive state — expressed with the modern Android stack (Compose, Material 3, Room, Koin, coroutines/Flow). Building both sides is how I keep my mobile judgment honest: I know what each platform gives you for free and what it makes you earn.
 
-## 🛠 Tecnologias Utilizadas
+## Features
 
-- **Kotlin:** Linguagem principal do projeto.
-- **Jetpack Compose:** UI declarativa moderna.
-- **Material 3:** Design system seguindo as diretrizes mais recentes do Material Design.
-- **Koin:** Injeção de dependência para maior modularidade e testabilidade.
-- **Retrofit & OkHttp:** Comunicação com a API REST.
-- **Kotlinx Serialization:** Serialização de dados JSON.
-- **Room Database:** Persistência de dados local para favoritos.
-- **Coil:** Carregamento e cache de imagens.
-- **Navigation Compose:** Navegação robusta entre telas.
-- **ViewModel & Flow:** Gerenciamento de estado reativo.
+- **News feed** — the day's top headlines
+- **Explore by category** — Technology, Business, Entertainment and more
+- **Search** — find articles by keyword
+- **Article detail** — author, source and full content (WebView / external link)
+- **Favorites** — save articles locally (Room) to read later or offline
+- **Dark / light theme** — Material 3 theming following user/system preference
+- **Shimmer loading** — skeleton placeholders while content loads
 
-## 📦 Arquitetura
+## Tech stack
 
-O projeto segue os princípios da **Clean Architecture** e o padrão **MVVM (Model-View-ViewModel)**, garantindo separação de preocupações e facilidade de manutenção:
+| Area | Choice |
+| --- | --- |
+| Language | Kotlin (JVM target 11) |
+| UI | Jetpack Compose + Material 3 (Compose BOM) |
+| Architecture | Clean Architecture + MVVM, ViewModel + Flow state |
+| Dependency injection | Koin (Android + Compose) |
+| Networking | Retrofit + OkHttp (logging interceptor), kotlinx.serialization JSON |
+| Persistence | Room (favorites) |
+| Images | Coil (Compose) |
+| Navigation | Navigation Compose |
+| SDK levels | compileSdk / targetSdk 36, minSdk 24 |
+| Tests | JUnit, AndroidX Test, Espresso, Compose UI test |
 
-- **Data:** Implementação de repositórios, serviços de rede e banco de dados local.
-- **Domain:** Entidades de negócio e Use Cases.
-- **Presentation:** ViewModels e UI Components (Screens/Composables).
+## Architecture
 
-## ⚙️ Configuração
+```
+app/src/main/java/br/com/furlaneto/murilo/newsapp/
+├── MainActivity.kt     # Single-activity entry point, Compose host
+├── data/               # Repository implementations, network service, Room database
+├── domain/             # Entities, repository contracts, use cases
+├── presentation/       # Compose screens, components and ViewModels
+└── ui/theme/           # Material 3 theme (color, typography)
+```
 
-Para rodar o projeto, você precisará de uma chave de API da [NewsAPI.org](https://newsapi.org/).
+### Key technical decisions
 
-1. Clone o repositório.
-2. Adicione sua API Key no arquivo de configuração apropriado (ou `local.properties` dependendo da implementação).
-3. Sincronize o Gradle e execute no Android Studio.
+1. **Single activity, Compose navigation.** All screens are composables in one `NavHost`, which keeps navigation state explicit and avoids fragment lifecycle complexity.
+2. **Clean layers with a framework-free domain.** Use cases and repository contracts in `domain/` know nothing about Retrofit or Room; the data layer implements them. The UI depends on abstractions, not on the API shape.
+3. **Koin over annotation processing.** Dependency injection is declared in plain Kotlin DSL — no code generation, fast builds, and modules that read like the object graph they build.
+4. **kotlinx.serialization over reflection-based JSON.** Compile-time serializers are faster, null-safe, and fail at build time instead of at runtime when the API payload changes.
+5. **Room for favorites, not preferences.** Saved articles are structured data that will be queried and listed; a real database keeps that honest and offline-capable.
+6. **Reactive state with Flow.** ViewModels expose state as flows collected by Compose, so loading / content / error are explicit UI states (including the shimmer skeleton) rather than side effects.
 
----
-Desenvolvido por Murilo Furlaneto.
+## How to run
+
+Prerequisites: Android Studio (recent version, SDK 36) and a free [NewsAPI](https://newsapi.org/) key configured as the project expects (see the data layer / `local.properties`).
+
+```bash
+git clone https://github.com/Murilo-Furlaneto/Compose_NewsApp.git
+```
+
+Open the project in Android Studio, let Gradle sync, then run the `app` configuration on an emulator or device (API 24+).
+
+## Related project
+
+[**NewsFlash**](https://github.com/Murilo-Furlaneto/NewsFlash) — the same news product built with Flutter, Clean Architecture and Cubit, for comparison.
+
+## Author
+
+**Murilo Furlaneto** — Flutter Developer · Mobile Engineer
+[LinkedIn](https://linkedin.com/in/murilo-furlaneto-aaab66246) · [GitHub](https://github.com/Murilo-Furlaneto)
